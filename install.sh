@@ -44,7 +44,7 @@ PYTHON3_BIN=$(type -P python3) || { echo "Missing required command: python3" >&2
 OMARCHY_BIN=$(type -P omarchy || true)
 
 mkdir -p "$BIN_DST"
-for bin in omarchy-kill-window omarchy-kill-process; do
+for bin in omarchy-kill-window omarchy-kill-process omarchy-close-one-window; do
   if [[ -f "$BIN_DST/$bin" ]] && ! cmp -s "$REPO_DIR/bin/$bin" "$BIN_DST/$bin"; then
     [[ -f "$BIN_DST/$bin.bak.omakill" ]] || cp "$BIN_DST/$bin" "$BIN_DST/$bin.bak.omakill"
     echo "Backed up existing $bin to $bin.bak.omakill"

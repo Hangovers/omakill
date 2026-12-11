@@ -1,0 +1,36 @@
+#!/bin/bash
+
+# omarchy:summary=Click one window to close just that window
+# omarchy:group=kill
+# omarchy:name=close-window
+
+set -euo pipefail
+
+# Hardened PATH (omarchy helpers live in /usr/share/omarchy/bin; no symlink reliance).
+export PATH="/usr/local/bin:/usr/bin:/bin:/usr/share/omarchy/bin"
+IFS=$'\n\t'
+
+# Clear inherited functions (env injection) so type -P resolves real binaries.
+unset -f hyprctl sleep 2>/dev/null || true
+
+# Absolute helper paths, fail fast.
+require() { local var=$1 cmd=$2 p; p=$(type -P "$cmd") || { echo "Missing required command: $cmd" >&2; exit 1; }; printf -v "$var" '%s' "$p"; }
+require HYPRCTL_BIN hyprctl
+require SLEEP_BIN sleep
+
+# Give launcher keys time to finish releasing before entering kill mode.
+"$SLEEP_BIN" 0.3
+
+lua='
+if not _omakill_close_one_window_defined then
+    hl.define_submap("omakill-close-one-window", "reset", function()
+        hl.bind("mouse:272", hl.dsp.window.close(), { click = true })
+        hl.bind("Escape", hl.dsp.submap("reset"))
+        hl.bind("mouse:273", hl.dsp.submap("reset"))
+    end)
+    _omakill_close_one_window_defined = true
+end
+hl.dispatch(hl.dsp.submap("omakill-close-one-window"))
+'
+
+"$HYPRCTL_BIN" eval "$lua"
