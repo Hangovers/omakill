@@ -1,14 +1,17 @@
 # Omakill
 
 Kill any app or process from the Omarchy menu (`SUPER+SPACE → kill`), or from
-the skull button on your bar. Three fast actions, no background daemons:
+the skull button on your bar. Four fast actions, no background daemons:
 
-* **By clicking** — `hyprctl kill` xkill-style with a hint toast
+* **By clicking** — `hyprctl kill` xkill-style with a hint toast; kills the
+  process owning the clicked window, including sibling windows sharing its PID
+* **Close window (click)** — click any window to close just that window, without
+  killing sibling windows in a shared-process app; ESC or right-click cancels
 * **Window** — pick an open window from the native menu
-  (shows class/title + workspace/PID, no raw addresses)
+  (shows class/title + workspace/PID, no raw addresses); closes just that window
 * **Process** — pick a process with **live** CPU/MEM
   (btop-style `/proc` sampling, top-200 by memory, TERM→KILL escalation,
-  PID 1/self guards, confirm step)
+  PID 1/self guards, confirm step); kills the process and all its windows
 
 ![SUPER+SPACE search](shots/search.png)
 ![Kill submenu](shots/submenu.png)
@@ -26,9 +29,9 @@ omarchy plugin add https://github.com/hangovers/omakill.git
 
 This merges a marked `Trigger › Kill` block into
 `~/.config/omarchy/extensions/omarchy-menu.jsonc` (your other entries and
-comments are untouched; re-running is safe) and copies the two helper
+comments are untouched; re-running is safe) and copies the three helper
 commands to `~/.local/bin` (existing files are backed up first).
-Searching `kill` shows only the `Kill` parent; enter it for the three
+Searching `kill` shows only the `Kill` parent; enter it for the four
 actions.
 
 Requirements: Omarchy Quattro, `hyprctl`, `jq` — all stock. No extra

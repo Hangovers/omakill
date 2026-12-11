@@ -21,7 +21,7 @@ MENU_FILE="$HOME/.config/omarchy/extensions/omarchy-menu.jsonc"
 MARK_BEGIN='// >>> omakill'
 MARK_END='// <<< omakill'
 
-for bin in omarchy-kill-window omarchy-kill-process; do
+for bin in omarchy-kill-window omarchy-kill-process omarchy-close-one-window; do
   if [[ -f "$BIN_DST/$bin" ]]; then
     if cmp -s "$REPO_DIR/bin/$bin" "$BIN_DST/$bin" 2>/dev/null; then
       rm -f "$BIN_DST/$bin"
